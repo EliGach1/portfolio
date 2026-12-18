@@ -24,7 +24,7 @@ const ITEMS = [
 
   { bin: 1, label: "NHL Win Probability", title: "NHL Win Probability Model", meta: "Machine learning course project · Team of four",
     body: ["A model that updates each team's chance of winning minute by minute as the game happens."],
-    bullets: ["Pulled nine seasons of play-by-play data from the NHL API, engineered 53 features and trained on about 712,000 minute-level samples.",
+    bullets: ["Pulled nine seasons of play-by-play data from the NHL's public API, covering over 11,000 games, then engineered 53 features and trained on about 712,000 minute-level samples.",
               "Trained and compared four models: logistic regression, XGBoost, a neural network and an ensemble combining them.",
               "Reached a test AUC of about 0.82, against 0.59 for a pregame-only baseline, with probabilities calibrated by Platt scaling.",
               "All the models landed close together, so good features mattered more than model choice."],
@@ -47,15 +47,11 @@ const ITEMS = [
     bullets: ["Scored each neighborhood on crime, availability of parks and affordable housing.",
               "Found that Central Northside came out as the best neighborhood on those measures."],
     tags: ["Python", "GeoPandas"] },
-  { bin: 1, label: "Soccer Player Tracking", title: "Soccer Player Tracking", meta: "Personal project · In progress",
-    body: ["A side project that runs prebuilt detection models such as RF-DETR over match video to track soccer players, with the goal of pulling out performance analytics.",
-           "I prototyped it quickly with AI coding tools and am now working through each component to understand how it works and fits with the rest."],
-    tags: ["Python", "RF-DETR", "OpenCV", "Computer vision"] },
-  { bin: 1, label: "Entry-Level Job Classifier", title: "Entry-Level Job Classifier", meta: "NLP course project · Group · In progress",
-    body: ["A text classifier that reads a job posting and predicts whether it is entry-level."],
-    bullets: ["Starts from a naive baseline and logistic regression on n-gram features.",
-              "Planned advanced approach: fine-tuning a Qwen model on our own training data."],
-    tags: ["Python", "NLP", "n-grams", "Logistic regression"] },
+  { bin: 1, label: "Entry-Level Job Classifier", title: "Entry-Level Job Classifier", meta: "NLP course project · Team of five · In progress",
+    body: ["A text classifier that reads a job posting and predicts whether it is entry-level, built on a Kaggle dataset of about 8,000 job descriptions."],
+    bullets: ["Built an n-gram logistic regression baseline that reached 0.78 F1, against 0.67 for a Naive Bayes baseline.",
+              "Ran zero-shot and few-shot classification with Gemma 3 through an LLM API on the full dataset and compared it against the baseline models."],
+    tags: ["Python", "scikit-learn", "Gemma 3", "LLM APIs", "NLP"] },
   { bin: 1, label: "Flask Chat App", title: "Multi-User Chat App", meta: "Web development course final project",
     body: ["A multi-user chat application."],
     bullets: ["Flask serves the pages and a small JSON API.",
@@ -63,6 +59,9 @@ const ITEMS = [
               "The browser polls for new messages with fetch and updates the page without reloading."],
     tags: ["Flask", "SQLAlchemy", "SQLite", "JavaScript"] },
 
+  { bin: 2, label: "University of Surrey", title: "University of Surrey", meta: "Incoming · Sept 2027 – Sept 2028 · Guildford, UK",
+    body: ["MSc in Computer Vision, Robotics and Machine Learning."],
+    tags: ["Computer Vision", "Robotics", "Machine Learning"] },
   { bin: 2, label: "University of Pittsburgh", title: "University of Pittsburgh", meta: "Aug 2023 – Apr 2027 · Pittsburgh, PA",
     body: ["Bachelor of Science in Computer Science and Data Science."],
     tags: ["Computer Science", "Data Science"] },
@@ -71,19 +70,20 @@ const ITEMS = [
     tags: ["Data Structures and Algorithms", "Machine Learning", "Linear Algebra", "Probability and Statistics", "Database Systems", "Software QA", "Systems Software", "Software Engineering", "Web Development", "Computer Vision", "Natural Language Processing", "Reinforcement Learning"] },
 
   { bin: 3, label: "Languages", title: "Languages", meta: "Skills",
-    tags: ["Java", "Python", "C", "JavaScript", "HTML/CSS", "R", "PHP"] },
+    tags: ["Python", "Java", "C", "JavaScript", "HTML/CSS", "R", "PHP", "SQL"] },
+  { bin: 3, label: "AI/ML", title: "AI/ML", meta: "Skills",
+    tags: ["PyTorch", "scikit-learn", "OpenCV", "NumPy", "Pandas", "LLM APIs", "Prompt Engineering"] },
   { bin: 3, label: "Frameworks", title: "Frameworks", meta: "Skills",
     tags: ["React", "Flask", "Node.js", "Spring Boot", "Laravel", "Vue", "Tailwind"] },
-  { bin: 3, label: "Libraries", title: "Libraries", meta: "Skills",
-    tags: ["PyTorch", "NumPy", "Pandas", "OpenCV"] },
   { bin: 3, label: "Developer Tools", title: "Developer Tools", meta: "Skills",
-    tags: ["Git", "Docker", "Command line", "Firebase", "Asana", "Postman"] },
+    tags: ["Git", "Docker", "Linux", "Firebase", "PostgreSQL", "Postman", "Asana"] },
   { bin: 3, label: "Testing Tools", title: "Testing Tools", meta: "Skills",
     tags: ["JUnit", "Playwright", "Gherkin", "GitHub Actions", "VisualVM"] },
 
   { bin: 4, label: "About Me", title: "About Me", meta: "Pittsburgh, PA",
     body: ["I'm a Computer Science and Data Science student at Pitt. Computer vision is what I care about most, especially for sports analytics and more accurate officiating.",
-           "That interest started in high school, where I was assistant programming lead on FIRST Team 2791, Shaker Robotics, and it has carried through my coursework and side projects since."],
+           "That interest started in high school, where I was assistant programming lead on FIRST Team 2791, Shaker Robotics, and it has carried through my coursework and side projects since.",
+           "After graduating, I'm heading to the University of Surrey for an MSc in Computer Vision, Robotics and Machine Learning."],
     tags: ["Computer vision", "Sports analytics", "Machine learning"] },
   { bin: 4, label: "Contact", title: "Contact", meta: "Get in touch",
     body: ["Email: edg59@pitt.edu"],
@@ -421,7 +421,8 @@ function Plain() {
   const inBin = (b) => ITEMS.filter((it) => it.bin === b);
   const about = ITEMS.find((it) => it.label === "About Me");
   const contact = ITEMS.find((it) => it.label === "Contact");
-  const [school, coursework] = inBin(2);
+  const coursework = ITEMS.find((it) => it.label === "Coursework");
+  const schools = inBin(2).filter((it) => it !== coursework);
   return h("div", { className: "plain" },
     h("div", { className: "page" },
       h("header", { className: "top" },
@@ -443,10 +444,11 @@ function Plain() {
       inBin(1).map((it) => h(Entry, { key: it.label, it })),
 
       h("h2", null, h("span", { className: "n" }, "03"), "Education"),
-      h("h3", null, school.title),
-      h("p", { className: "when" }, school.meta),
-      school.body.map((p, k) => h("p", { key: k }, p)),
-      h("p", null, "Coursework: " + coursework.tags.join(", ") + "."),
+      schools.map((school) => h(React.Fragment, { key: school.label },
+        h("h3", null, school.title),
+        h("p", { className: "when" }, school.meta),
+        school.body.map((p, k) => h("p", { key: k }, p)))),
+      h("p", null, "Coursework at Pitt: " + coursework.tags.join(", ") + "."),
 
       h("h2", null, h("span", { className: "n" }, "04"), "Skills"),
       h("ul", { className: "skills" },
