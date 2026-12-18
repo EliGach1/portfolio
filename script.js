@@ -52,12 +52,7 @@ const ITEMS = [
     bullets: ["Built an n-gram logistic regression baseline that reached 0.78 F1, against 0.67 for a Naive Bayes baseline.",
               "Ran zero-shot and few-shot classification with Gemma 3 through an LLM API on the full dataset and compared it against the baseline models."],
     tags: ["Python", "scikit-learn", "Gemma 3", "LLM APIs", "NLP"] },
-  { bin: 1, label: "Flask Chat App", title: "Multi-User Chat App", meta: "Web development course final project",
-    body: ["A multi-user chat application."],
-    bullets: ["Flask serves the pages and a small JSON API.",
-              "Flask-SQLAlchemy stores users and messages in SQLite.",
-              "The browser polls for new messages with fetch and updates the page without reloading."],
-    tags: ["Flask", "SQLAlchemy", "SQLite", "JavaScript"] },
+  
 
   { bin: 2, label: "University of Surrey", title: "University of Surrey", meta: "Incoming · Sept 2027 – Sept 2028 · Guildford, UK",
     body: ["MSc in Computer Vision, Robotics and Machine Learning."],
@@ -81,9 +76,9 @@ const ITEMS = [
     tags: ["JUnit", "Playwright", "Gherkin", "GitHub Actions", "VisualVM"] },
 
   { bin: 4, label: "About Me", title: "About Me", meta: "Pittsburgh, PA",
-    body: ["I'm a Computer Science and Data Science student at Pitt. Computer vision is what I care about most, especially for sports analytics and more accurate officiating.",
+    body: ["I'm a Computer Science and Data Science student at Pitt. Computer vision and machine learning is what I care about most, especially in how the technology can continue to develop and improve our lives",
            "That interest started in high school, where I was assistant programming lead on FIRST Team 2791, Shaker Robotics, and it has carried through my coursework and side projects since.",
-           "After graduating, I'm heading to the University of Surrey for an MSc in Computer Vision, Robotics and Machine Learning."],
+           "After graduating, I'm attending to the University of Surrey for an MSc in Computer Vision, Robotics and Machine Learning."],
     tags: ["Computer vision", "Sports analytics", "Machine learning"] },
   { bin: 4, label: "Contact", title: "Contact", meta: "Get in touch",
     body: ["Email: edg59@pitt.edu"],
